@@ -1,0 +1,83 @@
+﻿@model CrimePatrol.Web.Models.UserViewModel
+
+<div class="row justify-content-center">
+
+    <div class="col-md-6">
+
+        <div class="card shadow p-4">
+
+            <h2 class="mb-4">
+                Edit User
+            </h2>
+
+            <form method="post">
+
+                <input type="hidden"
+                       name="Id"
+                       value="@Model.Id" />
+
+                <!-- NAME -->
+
+                <div class="mb-3">
+
+                    <label>Full Name</label>
+
+                    <input type="text"
+                           name="FullName"
+                           class="form-control"
+                           value="@Model.FullName" />
+
+                </div>
+
+                <!-- EMAIL -->
+
+                <div class="mb-3">
+
+                    <label>Email</label>
+
+                    <input type="email"
+                           name="Email"
+                           class="form-control"
+                           value="@Model.Email" />
+
+                </div>
+
+                <!-- ROLE -->
+
+                <div class="mb-3">
+
+                    <label>Role</label>
+
+                    <select name="Role"
+                            class="form-control">
+
+                        <option value="Citizen">
+                            Citizen
+                        </option>
+
+                        <option value="Officer">
+                            Officer
+                        </option>
+
+                        <option value="Admin">
+                            Admin
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <button type="submit"
+                        class="btn btn-success w-100">
+
+                    Update User
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>

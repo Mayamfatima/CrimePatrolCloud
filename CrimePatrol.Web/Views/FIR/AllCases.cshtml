@@ -1,0 +1,66 @@
+﻿@model List<CrimePatrol.Web.Models.FIRReportViewModel>
+
+<h2 class="mb-4">
+    All FIR Cases
+</h2>
+
+<table class="table table-bordered">
+
+    <thead>
+
+        <tr>
+            <th>Title</th>
+            <th>Crime Type</th>
+            <th>Location</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+
+                <td>@item.Title</td>
+
+                <td>@item.CrimeType</td>
+
+                <td>@item.Location</td>
+
+                <td>@item.Status</td>
+
+                <td>
+
+                    <!-- EDIT FIR -->
+
+                    <a asp-controller="FIR"
+                       asp-action="Edit"
+                       asp-route-id="@item.Id"
+                       class="btn btn-primary btn-sm">
+
+                        Edit
+
+                    </a>
+
+                    <!-- UPLOAD EVIDENCE -->
+
+                    <a asp-controller="FIR"
+                       asp-action="UploadEvidence"
+                       asp-route-firId="@item.Id"
+                       class="btn btn-dark btn-sm">
+
+                        Upload Evidence
+
+                    </a>
+
+                </td>
+
+            </tr>
+        }
+
+    </tbody>
+
+</table>

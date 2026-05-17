@@ -1,0 +1,119 @@
+﻿@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="container mt-5">
+
+    <h2 class="mb-5 text-center">
+        Admin Dashboard
+    </h2>
+
+    <div class="row g-4">
+
+        <!-- MANAGE USERS -->
+
+        <div class="col-md-4">
+
+            <div class="card shadow rounded-4 p-4 h-100">
+
+                <h4 class="mb-3">
+                    Manage Users
+                </h4>
+
+                <p class="text-muted">
+                    View, edit, and delete registered users.
+                </p>
+
+                <a asp-controller="Admin"
+                   asp-action="ManageUsers"
+                   class="btn btn-primary w-100">
+
+                    Open
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- MANAGE REPORTS -->
+
+        <div class="col-md-4">
+
+            <div class="card shadow rounded-4 p-4 h-100">
+
+                <h4 class="mb-3">
+                    Manage Reports
+                </h4>
+
+                <p class="text-muted">
+                    Access and manage all FIR reports.
+                </p>
+
+                <a asp-controller="Admin"
+                   asp-action="ManageReports"
+                   class="btn btn-success w-100">
+
+                    Open
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- MANAGE OFFICERS -->
+
+        <div class="col-md-4">
+
+            <div class="card shadow rounded-4 p-4 h-100">
+
+                <h4 class="mb-3">
+                    Manage Officers
+                </h4>
+
+                <p class="text-muted">
+                    View and manage police officers.
+                </p>
+
+                <a asp-controller="Admin"
+                   asp-action="ManageOfficers"
+                   class="btn btn-dark w-100">
+
+                    Open
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- FIR ANALYTICS -->
+
+        <div class="col-md-4">
+
+            <div class="card shadow rounded-4 p-4 h-100">
+
+                <h4 class="mb-3">
+                    FIR Analytics
+                </h4>
+
+                <p class="text-muted">
+                    View FIR statistics and location-based analytics.
+                </p>
+
+                <a asp-controller="Admin"
+                   asp-action="FIRAnalytics"
+                   class="btn btn-danger w-100">
+
+                    Open
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

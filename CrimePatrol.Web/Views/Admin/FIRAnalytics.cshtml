@@ -1,0 +1,62 @@
+﻿@model List<CrimePatrol.Web.Models.FIRLocationChartViewModel>
+
+<h2 class="mb-4">
+    FIR Analytics (Location Wise)
+</h2>
+
+@if (Model == null || !Model.Any())
+{
+    <div class="alert alert-warning">
+        No FIR data available.
+    </div>
+}
+else
+{
+    <canvas id="firChart" height="100"></canvas>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        var labels =
+        @Html.Raw(
+                 Newtonsoft.Json.JsonConvert.SerializeObject(
+                 Model.Select(x => x.Location)
+                 )
+                 );
+
+        var values =
+        @Html.Raw(
+                 Newtonsoft.Json.JsonConvert.SerializeObject(
+                 Model.Select(x => x.Count)
+                 )
+                 );
+
+        var ctx =
+            document.getElementById('firChart')
+                .getContext('2d');
+
+        new Chart(ctx, {
+            type: 'bar',
+
+            data: {
+                labels: labels,
+
+                datasets: [{
+                    label: 'FIR Count',
+                    data: values,
+                    borderWidth: 1
+                }]
+            },
+
+            options: {
+                responsive: true,
+
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+    </script>
+}

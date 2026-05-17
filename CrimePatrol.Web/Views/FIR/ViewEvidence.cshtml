@@ -1,0 +1,42 @@
+﻿@model List<CrimePatrol.Web.Models.EvidenceFileViewModel>
+
+<h2 class="mb-4">
+    FIR Evidence Files
+</h2>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-warning">
+        No evidence uploaded.
+    </div>
+}
+else
+{
+    <div class="row">
+
+        @foreach (var item in Model)
+        {
+            <div class="col-md-4 mb-4">
+
+                <div class="card shadow p-3">
+
+                    <img src="@item.FileUrl"
+                         class="img-fluid rounded mb-3"
+                         style="height:250px;
+                                object-fit:cover;" />
+
+                    <a href="@item.FileUrl"
+                       target="_blank"
+                       class="btn btn-dark">
+
+                        Open Evidence
+
+                    </a>
+
+                </div>
+
+            </div>
+        }
+
+    </div>
+}

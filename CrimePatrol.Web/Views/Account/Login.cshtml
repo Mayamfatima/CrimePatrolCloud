@@ -1,0 +1,68 @@
+﻿@model CrimePatrol.Web.Models.LoginViewModel
+
+<div class="container mt-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-5">
+
+            <div class="card shadow p-4">
+
+                <h2 class="text-center mb-4">
+                    Login
+                </h2>
+
+                @if (TempData["error"] != null)
+                {
+                    <div class="alert alert-danger">
+                        @TempData["error"]
+                    </div>
+                }
+
+                <form method="post">
+
+                    <div class="mb-3">
+
+                        <label>Email</label>
+
+                        <input type="email"
+                               name="Email"
+                               class="form-control" />
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label>Password</label>
+
+                        <input type="password"
+                               name="Password"
+                               class="form-control" />
+
+                    </div>
+
+                    <button class="btn btn-dark w-100">
+
+                        Login
+
+                    </button>
+
+                </form>
+
+                <div class="text-center mt-3">
+
+                    <a href="/Account/Register">
+
+                        Create Account
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

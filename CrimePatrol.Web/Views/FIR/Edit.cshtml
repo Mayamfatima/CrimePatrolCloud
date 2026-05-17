@@ -1,0 +1,99 @@
+﻿@model CrimePatrol.Web.Models.FIRReportViewModel
+
+<div class="row justify-content-center">
+
+    <div class="col-md-6">
+
+        <div class="card shadow p-4">
+
+            <h2 class="mb-4">
+                Update FIR Status
+            </h2>
+
+            @if (TempData["error"] != null)
+            {
+                <div class="alert alert-danger">
+                    @TempData["error"]
+                </div>
+            }
+
+            <form method="post">
+
+                <!-- HIDDEN FIELDS -->
+
+                <input type="hidden"
+                       name="Id"
+                       value="@Model.Id" />
+
+                <input type="hidden"
+                       name="Title"
+                       value="@Model.Title" />
+
+                <input type="hidden"
+                       name="Description"
+                       value="@Model.Description" />
+
+                <input type="hidden"
+                       name="CrimeType"
+                       value="@Model.CrimeType" />
+
+                <input type="hidden"
+                       name="Location"
+                       value="@Model.Location" />
+
+                <input type="hidden"
+                       name="UserId"
+                       value="@Model.UserId" />
+
+                <!-- TITLE -->
+
+                <div class="mb-3">
+
+                    <label>Title</label>
+
+                    <input type="text"
+                           class="form-control"
+                           value="@Model.Title"
+                           readonly />
+
+                </div>
+
+                <!-- STATUS -->
+
+                <div class="mb-3">
+
+                    <label>Status</label>
+
+                    <select name="Status"
+                            class="form-control">
+
+                        <option value="Pending">
+                            Pending
+                        </option>
+
+                        <option value="Investigating">
+                            Investigating
+                        </option>
+
+                        <option value="Resolved">
+                            Resolved
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <button type="submit"
+                        class="btn btn-primary w-100">
+
+                    Update Status
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>

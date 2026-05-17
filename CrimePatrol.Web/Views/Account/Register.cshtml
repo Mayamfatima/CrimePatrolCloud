@@ -1,0 +1,80 @@
+﻿@model CrimePatrol.Web.Models.RegisterViewModel
+
+<div class="container mt-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-6">
+
+            <div class="card shadow p-4">
+
+                <h2 class="text-center mb-4">
+
+                    Register
+
+                </h2>
+
+                <form method="post">
+
+                    <div class="mb-3">
+
+                        <label>Full Name</label>
+
+                        <input type="text"
+                               name="FullName"
+                               class="form-control" />
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label>Email</label>
+
+                        <input type="email"
+                               name="Email"
+                               class="form-control" />
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label>Password</label>
+
+                        <input type="password"
+                               name="Password"
+                               class="form-control" />
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label>Role</label>
+
+                        <select name="Role"
+                                class="form-control">
+
+                            <option>Citizen</option>
+
+                            <option>Officer</option>
+
+                            <option>Admin</option>
+
+                        </select>
+
+                    </div>
+
+                    <button class="btn btn-danger w-100">
+
+                        Register
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

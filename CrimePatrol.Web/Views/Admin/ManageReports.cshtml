@@ -1,0 +1,68 @@
+﻿@model List<CrimePatrol.Web.Models.FIRReportViewModel>
+
+<h2 class="mb-4">
+    Manage Reports
+</h2>
+
+<table class="table table-bordered">
+
+    <thead>
+
+        <tr>
+
+            <th>ID</th>
+            <th>Title</th>
+            <th>Crime Type</th>
+            <th>Status</th>
+            <th>Action</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+
+                <td>@item.Id</td>
+                <td>@item.Title</td>
+                <td>@item.CrimeType</td>
+                <td>@item.Status</td>
+
+                <td>
+                    <a asp-controller="FIR"
+                       asp-action="Edit"
+                       asp-route-id="@item.Id"
+                       class="btn btn-primary btn-sm">
+
+                        Edit
+
+                    </a>
+
+                    <a asp-action="DeleteReport"
+                       asp-route-id="@item.Id"
+                       class="btn btn-danger btn-sm">
+
+                        Delete
+
+                    </a>
+
+                    <a asp-controller="FIR"
+                       asp-action="ViewEvidence"
+                       asp-route-firId="@item.Id"
+                       class="btn btn-dark btn-sm">
+
+                        View Evidence
+
+                    </a>
+
+                </td>
+
+            </tr>
+        }
+
+    </tbody>
+
+</table>

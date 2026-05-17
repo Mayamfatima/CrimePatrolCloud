@@ -1,0 +1,39 @@
+﻿@model List<CrimePatrol.Web.Models.FIRReportViewModel>
+
+<h2 class="mb-4">
+    My FIR Cases
+</h2>
+
+<table class="table table-bordered">
+
+    <thead>
+
+        <tr>
+            <th>Title</th>
+            <th>Crime Type</th>
+            <th>Location</th>
+            <th>Status</th>
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+
+                <td>@item.Title</td>
+
+                <td>@item.CrimeType</td>
+
+                <td>@item.Location</td>
+
+                <td>@item.Status</td>
+
+            </tr>
+        }
+
+    </tbody>
+
+</table>

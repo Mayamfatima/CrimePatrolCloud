@@ -1,0 +1,71 @@
+﻿@model CrimePatrol.Web.Models.FIRReportViewModel
+
+<div class="row justify-content-center">
+
+    <div class="col-md-7">
+
+        <div class="card shadow p-4">
+
+            <h2 class="mb-4">
+                Submit FIR
+            </h2>
+
+            @if (TempData["success"] != null)
+            {
+                <div class="alert alert-success">
+                    @TempData["success"]
+                </div>
+            }
+
+            @if (TempData["error"] != null)
+            {
+                <div class="alert alert-danger">
+                    @TempData["error"]
+                </div>
+            }
+
+            <form method="post">
+
+                <div class="mb-3">
+                    <label>Title</label>
+
+                    <input type="text"
+                           name="Title"
+                           class="form-control" />
+                </div>
+
+                <div class="mb-3">
+                    <label>Description</label>
+
+                    <textarea name="Description"
+                              class="form-control">
+                    </textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label>Crime Type</label>
+
+                    <input type="text"
+                           name="CrimeType"
+                           class="form-control" />
+                </div>
+
+                <div class="mb-3">
+                    <label>Location</label>
+
+                    <input type="text"
+                           name="Location"
+                           class="form-control" />
+                </div>
+
+                <button class="btn btn-danger w-100">
+                    Submit FIR
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
